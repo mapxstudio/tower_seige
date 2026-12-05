@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tower Siege – Swipe. Capture. Conquer.</title>
+<meta name="description" content="Swipe to send troops, capture towers and outsmart the enemy kingdom. Tower Siege is a quick, offline strategy game. Free on Google Play.">
+<meta property="og:title" content="Tower Siege">
+<meta property="og:description" content="Swipe. Capture. Conquer. Size doesn't matter. Strategy does.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏰</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0e2459; --blue:#2f6df6; --sky:#cfeeff; --grass:#58bd3a; --leaf:#2c8a2b;
+  --red:#e8403a; --sun:#ffd23f; --white:#ffffff; --soft:#dbe7ff;
+  --display:"Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--white);font:500 1.0625rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+
+/* HERO */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;overflow:hidden;isolation:isolate;
+  padding:max(1.5rem,env(safe-area-inset-top)) 0 max(3rem,env(safe-area-inset-bottom))}
+.hero-bg{position:absolute;inset:0;z-index:-4;background:linear-gradient(180deg,#8fd6ff 0%,#cfeeff 38%,var(--grass) 38.1%,var(--leaf) 100%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(180deg,rgba(14,36,89,.55) 0%,rgba(14,36,89,.05) 38%,rgba(14,36,89,.92) 100%)}
+.scene{position:absolute;inset:0;z-index:-2;width:100%;height:100%;pointer-events:none}
+.t-blue{fill:var(--blue)} .t-red{fill:var(--red)} .t-grey{fill:#9aa7bd}
+.t-top{fill:#ffffff;opacity:.85}
+.path{fill:none;stroke:#f1e6a6;stroke-width:26;stroke-linecap:round;opacity:.75}
+.troop{fill:var(--blue);stroke:#fff;stroke-width:3;offset-rotate:0deg;animation:march 3.2s linear infinite}
+.troop:nth-of-type(2){animation-delay:-.8s}.troop:nth-of-type(3){animation-delay:-1.6s}.troop:nth-of-type(4){animation-delay:-2.4s}
+.a1{offset-path:path("M250 700 L640 520 L1010 330")}
+.a2{offset-path:path("M250 700 L330 450 L640 520")}
+@keyframes march{from{offset-distance:0%}to{offset-distance:100%}}
+.brand{position:absolute;top:max(1.25rem,env(safe-area-inset-top));left:0;right:0}
+.brand .wrap{display:flex;justify-content:space-between;align-items:center}
+.brand b{font:400 1.7rem var(--display);letter-spacing:.01em;text-shadow:0 3px 0 var(--navy)}
+.brand a{font-weight:800;font-size:.95rem;text-decoration:none;background:var(--navy);padding:.45rem .9rem;border-radius:2rem}
+h1{font:400 clamp(3.3rem,11.5vw,7.5rem)/.92 var(--display);max-width:9ch;text-shadow:0 5px 0 var(--navy)}
+.lede{max-width:34rem;margin:1.25rem 0 1.75rem;font-size:1.2rem;font-weight:700;text-shadow:0 2px 6px rgba(14,36,89,.7)}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:1rem 1.8rem;border-radius:.9rem;
+  background:var(--sun);color:var(--navy);font:400 1.3rem var(--display);text-decoration:none;
+  box-shadow:0 6px 0 #c9971a;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #c9971a}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #c9971a}
+.hero small{display:block;margin-top:1rem;font-weight:700;font-size:.92rem;text-shadow:0 2px 4px rgba(14,36,89,.8)}
+
+/* SECTIONS */
+section{padding:clamp(3.5rem,9vw,6.5rem) 0}
+h2{font:400 clamp(2.1rem,5.2vw,3.4rem)/1.05 var(--display);margin-bottom:2rem}
+.play{background:var(--blue)}
+.steps{display:grid;list-style:none;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:3.5rem 1fr;gap:1rem;padding:1.4rem 0;border-top:3px solid rgba(255,255,255,.28);counter-increment:s}
+.steps li::before{content:counter(s);font:400 2.5rem/1 var(--display);color:var(--sun)}
+.steps strong{display:block;font-size:1.2rem;font-weight:800;margin-bottom:.15rem}
+.steps span{color:var(--soft)}
+.feat{display:grid;gap:0 3rem;grid-template-columns:1fr}
+.feat div{padding:1.25rem 0;border-top:3px solid rgba(255,255,255,.16)}
+.feat h3{font:400 1.4rem var(--display);color:var(--sun);margin-bottom:.2rem}
+.feat p{color:var(--soft)}
+.underdog{background:var(--grass);color:var(--navy)}
+.underdog .wrap{display:grid;gap:2rem;align-items:center}
+.underdog h2{margin:0;color:var(--navy)}
+.underdog p{font-size:1.2rem;font-weight:700;max-width:30rem}
+.vs{display:flex;align-items:flex-end;justify-content:center;gap:1.5rem}
+.vs i{display:block;border-radius:.5rem .5rem .2rem .2rem;border:4px solid var(--navy);position:relative}
+.vs i::before{content:"";position:absolute;left:10%;right:10%;top:-14px;height:14px;
+  background:repeating-linear-gradient(90deg,var(--navy) 0 14px,transparent 14px 24px)}
+.vs .s{width:64px;height:84px;background:var(--blue)}
+.vs .l{width:150px;height:210px;background:var(--red)}
+.vs b{font:400 2rem var(--display);align-self:center}
+.final{text-align:center;background:var(--navy)}
+.final h2{margin-inline:auto;max-width:14ch}
+.final p{color:var(--soft);margin:0 auto 1.75rem;max-width:30rem}
+footer{padding:2rem 0 calc(2rem + env(safe-area-inset-bottom));color:var(--soft);font-size:.9rem;background:#08173d}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.75rem 2rem;justify-content:space-between}
+footer a{text-underline-offset:3px}
+
+@media (min-width:760px){
+  .feat{grid-template-columns:1fr 1fr}
+  .play .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;align-items:start}
+  .play h2{margin:0}
+  .underdog .wrap{grid-template-columns:1.2fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .troop{animation:none;offset-distance:60%}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <!-- Put your gameplay clip next to this file as gameplay.webm (and optionally gameplay.mp4).
+       If it is missing, the animated map below is shown instead. -->
+  <video id="bgvid" autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+    <source src="gameplay.webm" type="video/webm">
+    <source src="gameplay.mp4" type="video/mp4">
+  </video>
+  <svg class="scene" viewBox="0 0 1280 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path class="path" d="M250 700 L640 520 L1010 330"/>
+    <path class="path" d="M250 700 L330 450 L640 520"/>
+    <g transform="translate(1010 330)"><rect class="t-red" x="-62" y="-110" width="124" height="150" rx="14"/><rect class="t-top" x="-62" y="-124" width="124" height="22" rx="6"/></g>
+    <g transform="translate(640 520)"><rect class="t-grey" x="-40" y="-70" width="80" height="100" rx="10"/><rect class="t-top" x="-40" y="-80" width="80" height="16" rx="5"/></g>
+    <g transform="translate(330 450)"><rect class="t-grey" x="-40" y="-70" width="80" height="100" rx="10"/><rect class="t-top" x="-40" y="-80" width="80" height="16" rx="5"/></g>
+    <g transform="translate(250 700)"><rect class="t-blue" x="-48" y="-84" width="96" height="116" rx="12"/><rect class="t-top" x="-48" y="-94" width="96" height="18" rx="5"/></g>
+    <circle class="troop a1" r="12"/><circle class="troop a1" r="12"/><circle class="troop a2" r="12"/><circle class="troop a2" r="12"/>
+  </svg>
+
+  <div class="brand"><div class="wrap"><b>Tower Siege</b><a href="#play">How to play</a></div></div>
+
+  <div class="wrap">
+    <h1>Swipe. Capture. Conquer.</h1>
+    <p class="lede">Send your troops with one swipe, take over every tower, and crush the enemy kingdom.</p>
+    <a class="btn" data-play href="#">Get it on Google Play</a>
+    <small>Free to play. Android. Works offline.</small>
+  </div>
+</header>
+
+<section class="play" id="play">
+  <div class="wrap">
+    <h2>Swipe from tower to tower</h2>
+    <ol class="steps">
+      <li><div><strong>Pick your tower</strong><span>Tap one of your blue towers to select it.</span></div></li>
+      <li><div><strong>Swipe to attack</strong><span>Drag to any tower and your troops march out.</span></div></li>
+      <li><div><strong>Capture and upgrade</strong><span>Every tower you take trains more troops. Upgrade them to grow faster.</span></div></li>
+      <li><div><strong>Surround the enemy</strong><span>Split your army, attack from two sides, and flip the last red tower.</span></div></li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>What’s inside</h2>
+    <div class="feat">
+      <div><h3>One-swipe controls</h3><p>Easy to learn, hard to master.</p></div>
+      <div><h3>Hundreds of levels</h3><p>New maps, obstacles, and enemy tactics every few levels.</p></div>
+      <div><h3>Smart strategy</h3><p>Split your forces, pick the shortest path, and time your attack.</p></div>
+      <div><h3>Upgrades and power-ups</h3><p>Boost your troops and turn the tide of battle.</p></div>
+      <div><h3>Colorful 3D look</h3><p>Cute soldiers, bright maps, and smooth animation.</p></div>
+      <div><h3>Play offline</h3><p>No internet needed. Quick battles anywhere.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="underdog">
+  <div class="wrap">
+    <div>
+      <h2>Size doesn’t matter. Strategy does.</h2>
+      <p>Start with a tiny tower and a handful of troops. Grab the small towers first, grow your army, and take down the giant.</p>
+    </div>
+    <div class="vs" aria-hidden="true"><i class="s"></i><b>vs</b><i class="l"></i></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Ready to rule the battlefield?</h2>
+    <p>Take the first tower and don’t stop until the whole map is yours.</p>
+    <a class="btn" data-play href="#">Download Tower Siege</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 MapXStudio. All rights reserved.</span>
+    <a id="pp" href="#">Privacy policy</a>
+  </div>
+</footer>
+
+<script>
+  // 1) Set these two links once:
+  var PLAY_URL = "https://play.google.com/store/apps/details?id=com.mapxstudio.towersiege"; // replace with your real package name
+  var PRIVACY_URL = "https://cooluser69.github.io/pp/"; // replace with your Tower Siege privacy policy link
+  document.querySelectorAll("[data-play]").forEach(function(a){ a.href = PLAY_URL; });
+  document.getElementById("pp").href = PRIVACY_URL;
+
+  // 2) Respect reduced-motion: skip the background video.
+  var v = document.getElementById("bgvid");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { v.removeAttribute("autoplay"); v.pause(); v.style.display = "none"; }
+  v.addEventListener("error", function(){ v.style.display = "none"; }, true);
+</script>
+</body>
+</html>
